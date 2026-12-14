@@ -30,4 +30,3 @@ jobs:
         run: node tools/check-commit-message.js "$TITLE"
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm test

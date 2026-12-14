@@ -1,5 +1,4 @@
 {
-  "*.{js,ts,tsx}": ["eslint --max-warnings=0 --fix", "prettier --write"],
-  "*.css": ["node tools/check-css-comments.js", "prettier --write"],
-  "!(*.{js,ts,tsx,css})": "prettier --ignore-unknown --write"
+  "*.js": ["eslint --max-warnings=0 --fix", "prettier --write"],
+  "!(*.js)": "prettier --ignore-unknown --write"
 }

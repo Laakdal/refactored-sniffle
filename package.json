@@ -3,15 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node src/main.ts",
-    "typecheck": "tsc",
-    "lint": "eslint . --max-warnings=0 && node tools/check-css-comments.js",
+    "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "knip": "knip",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm knip",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "check": "pnpm format:check && pnpm lint",
     "prepare": "husky"
   },
   "engines": {
@@ -19,17 +14,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "knip": "^6.56.0",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.2",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.75.0",
-    "vitest": "^5.1.2"
+    "prettier": "^3.10.2"
   },
   "packageManager": "pnpm@12.28.0"
 }

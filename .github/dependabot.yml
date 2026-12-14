@@ -4,14 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    ignore:
-      - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
     groups:
       dev-tooling:
         dependency-type: development
-      runtime:
-        dependency-type: production
   - package-ecosystem: github-actions
     directory: /
     schedule:
