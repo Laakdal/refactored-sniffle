@@ -1,0 +1,10 @@
+services:
+  app:
+    image: ${IMAGE:-refactored-sniffle:local}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false

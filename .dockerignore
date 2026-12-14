@@ -1,0 +1,14 @@
+.git
+.github
+.husky
+.claude
+docs
+node_modules
+build
+.react-router
+.env
+*.db
+README.md
+AGENTS.md
+CLAUDE.md
+GLOSSARY.md
