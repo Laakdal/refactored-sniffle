@@ -1,6 +1,5 @@
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";
-import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -8,7 +7,7 @@ import tseslint from "typescript-eslint";
 import local from "./tools/eslint-no-comments.js";
 
 export default defineConfig([
-  globalIgnores(["build/", ".react-router/", "node_modules/", ".claude/"]),
+  globalIgnores(["node_modules/", ".claude/"]),
   {
     linterOptions: { reportUnusedDisableDirectives: "error" },
     plugins: { local },
@@ -17,10 +16,9 @@ export default defineConfig([
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
-  reactHooks.configs.flat["recommended-latest"],
   {
     languageOptions: {
-      globals: { ...globals.browser, ...globals.node },
+      globals: globals.node,
       parserOptions: {
         projectService: true,
         tsconfigRootDir: import.meta.dirname,

@@ -3,10 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "react-router dev",
-    "build": "react-router build",
-    "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc",
+    "start": "node src/main.ts",
+    "typecheck": "tsc",
     "lint": "eslint . --max-warnings=0 && node tools/check-css-comments.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -16,23 +14,14 @@
     "test:watch": "vitest",
     "prepare": "husky"
   },
-  "dependencies": {
-    "@react-router/node": "^8.5.4",
-    "@react-router/serve": "^8.5.4",
-    "isbot": "^5.1.36",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router": "^8.5.4"
+  "engines": {
+    "node": ">=24"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@react-router/dev": "^8.5.4",
     "@types/node": "^24.19.5",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "knip": "^6.56.0",
@@ -40,11 +29,7 @@
     "prettier": "^3.10.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.75.0",
-    "vite": "^8.0.3",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@12.28.0",
-  "engines": {
-    "node": ">=24"
-  }
+  "packageManager": "pnpm@12.28.0"
 }

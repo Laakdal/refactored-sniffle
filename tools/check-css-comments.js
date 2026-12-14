@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from "node:fs";
 
-const offenders = globSync("app/**/*.css").flatMap((file) =>
+const offenders = globSync("src/**/*.css").flatMap((file) =>
   readFileSync(file, "utf8")
     .split("\n")
     .flatMap((line, index) =>

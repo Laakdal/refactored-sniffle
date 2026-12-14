@@ -1,14 +1,14 @@
 # refactored-sniffle
 
-A React Router starter with strict quality gates, deployed as a Docker image to a self-hosted server.
+A TypeScript starter for Node with strict quality gates. It has no framework, so add one per project.
 
 ## Commands
 
 - `pnpm check` runs format check, lint, typecheck and the dead-code scan. Run it before you report work as done.
-- `pnpm build` builds the server and client bundles.
+- `pnpm start` runs `src/main.ts` with Node type stripping.
 - `pnpm test` runs the full suite. Run it only when the user asks for it. While working, run the one file you touched: `pnpm vitest run <path>`.
 
-The pre-commit hook runs lint-staged and typecheck. CI runs `pnpm check`, `pnpm build` and `pnpm test` on every push and pull request. A Claude Code Stop hook runs `pnpm check` when the working tree has changes, and blocks the agent once if it fails.
+The pre-commit hook runs lint-staged and typecheck. CI runs `pnpm check` and `pnpm test` on every push to `main` and every pull request. A Claude Code Stop hook runs `pnpm check` when the working tree has changes, and blocks the agent once if it fails.
 
 ## Code rules
 
@@ -25,7 +25,6 @@ The pre-commit hook runs lint-staged and typecheck. CI runs `pnpm check`, `pnpm 
 
 - Multi-file work routes through pstack `poteto-mode`. Use `/deslop` before committing and `/no-comments` before review.
 - Use Matt's `tdd` for new behaviour, `diagnosing-bugs` for bugs, `codebase-design` for module seams, and `domain-modeling` when a term or decision settles.
-- Load the project `react-router` skill before you touch routes, loaders, actions or `react-router.config.ts`.
 
 ## Agent skills
 
@@ -40,4 +39,3 @@ Single context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 ## Docs
 
 - `docs/quality-gates.md`: read before you add or change a lint rule, a hook or a CI job.
-- `docs/deploy.md`: read before you change the `Dockerfile`, `compose.yaml` or the `image` job in CI.
